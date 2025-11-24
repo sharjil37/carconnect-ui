@@ -1,0 +1,283 @@
+.rentals-container {
+  padding: 1.5rem;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #1a73e8;
+  margin-bottom: 1.5rem;
+}
+
+.rentals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 🔹 Rental Card */
+.rental-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+.rental-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 🔹 Car Image */
+.car-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-bottom: 1px solid #eee;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 🔹 Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem 0 1rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* 🔹 Status Badge */
+.status-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+}
+
+.status-badge.active {
+  background: #1a73e8;
+}
+
+.status-badge.completed {
+  background: #2ecc71;
+}
+
+/* 🔹 Card Details */
+.card-details {
+  padding: 0.5rem 1rem 0.5rem 1rem;
+}
+
+.card-details p {
+  margin: 0.3rem 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.card-details strong {
+  color: #222;
+}
+
+/* 🔹 Footer Buttons */
+.card-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+
+.return-btn {
+  background: #1a73e8;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.return-btn:hover {
+  background: #125dc1;
+}
+
+.returned-btn {
+  background: #ccc;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+}
+
+/* 🔹 Empty State */
+.empty {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* 🔹 Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* 🔹 Popup Card */
+.popup-card {
+  background: white;
+  padding: 1.8rem;
+  border-radius: 12px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  animation: scaleUp 0.25s ease;
+}
+
+.popup-card h3 {
+  color: #1a73e8;
+  margin-bottom: 1rem;
+}
+
+.popup-card p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1.5rem;
+}
+
+button.confirm {
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.confirm:hover {
+  background-color: #145cc4;
+}
+
+button.cancel {
+  background-color: #f3f3f3;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.cancel:hover {
+  background-color: #e2e2e2;
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* Existing styles above stay the same */
+
+/* ✅ Responsive Layout */
+@media (max-width: 1024px) {
+  .rentals-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .popup-card {
+    width: 300px;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .rentals-container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .rentals-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .rental-card {
+    margin: 0 auto;
+    width: 95%;
+  }
+
+  .car-image {
+    height: 160px;
+  }
+
+  .card-header h3 {
+    font-size: 1rem;
+  }
+
+  .card-details p {
+    font-size: 0.85rem;
+  }
+
+  .return-btn,
+  .returned-btn {
+    width: 90%;
+  }
+
+  .popup-card {
+    width: 90%;
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .car-image {
+    height: 140px;
+  }
+
+  .card-header,
+  .card-details,
+  .card-footer {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .popup-card {
+    font-size: 0.9rem;
+  }
+
+  button.confirm,
+  button.cancel {
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+  }
+}

@@ -1,0 +1,323 @@
+.manage-cars-page {
+  padding: 2rem;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #222;
+  background-color: #f9fafc;
+  min-height: 100vh;
+}
+
+/* Title */
+.manage-cars-page h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #0056d2;
+}
+
+/* 🔹 Tabs */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  background: #e9eef6;
+  padding: 0.4rem;
+  border-radius: 10px;
+  margin: 0 auto 1.8rem auto;
+  width: fit-content;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.tabs button.active {
+  background: linear-gradient(90deg, #007bff, #0056d2);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Fade animation */
+.tab-content {
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🧾 Add Car Form */
+.add-car-form {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  max-width: 520px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+.add-car-form:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.add-car-form h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0a0a23;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form-row {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 0.3rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+  padding: 0.75rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #d0d4dc;
+  background: #fefefe;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15);
+}
+
+button[type="submit"] {
+  width: 100%;
+  margin-top: 0.6rem;
+  background: linear-gradient(90deg, #007bff, #0056d2);
+  color: white;
+  border: none;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(90deg, #0066e6, #0046b3);
+  transform: translateY(-2px);
+}
+
+/* 🖼 Preview */
+.preview {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.preview img {
+  width: 100%;
+  max-height: 220px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+/* 🚗 Car List */
+.car-scroll-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  overflow-y: visible;
+  max-height: none;
+  padding-right: 0;
+}
+
+.car-detail-card {
+  display: flex;
+  gap: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-detail-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* 🎨 Animated shine effect */
+.car-detail-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(0, 140, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: all 0.6s ease;
+}
+
+.car-detail-card:hover::before {
+  left: 150%;
+}
+
+/* 🔹 Image section */
+.image-section {
+  flex: 0 0 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-section img {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid #f2f2f2;
+}
+
+/* 🔹 Details */
+.details-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.details-section h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+  color: #0a0a23;
+}
+
+.details-section p {
+  font-size: 1rem;
+  color: #444;
+  margin: 0.3rem 0;
+}
+
+.details-section button {
+  margin-top: 1rem;
+  align-self: flex-start;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.details-section button:hover {
+  background: #e63939;
+}
+
+/* Empty State */
+.empty {
+  color: #666;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.message {
+  margin-top: 1rem;
+  font-weight: 500;
+  color: #007bff;
+  text-align: center;
+}
+
+/* 🌟 Responsive Design */
+@media (max-width: 1024px) {
+  .car-detail-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .image-section {
+    flex: none;
+    width: 100%;
+  }
+
+  .image-section img {
+    width: 90%;
+    height: auto;
+    max-height: 220px;
+  }
+
+  .details-section {
+    width: 100%;
+    margin-top: 0.8rem;
+  }
+
+  .details-section h3,
+  .details-section p {
+    text-align: center;
+  }
+
+  .details-section button {
+    width: 100%;
+    align-self: center;
+  }
+
+  .tabs {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .tabs button {
+    width: 100%;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .manage-cars-page {
+    padding: 1rem;
+  }
+}

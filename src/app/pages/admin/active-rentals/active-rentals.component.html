@@ -1,0 +1,43 @@
+<div class="active-rentals-container">
+  <h2 *ngIf="!customerFilter">All Active Rentals</h2>
+<h2 *ngIf="customerFilter">Rentals for Customer #{{ customerFilter }}</h2>
+
+  <div *ngIf="loading" class="loading">Loading active rentals...</div>
+
+  <div *ngIf="!loading && rentals.length" class="rental-list">
+    <div class="rental-card" *ngFor="let rental of rentals">
+      <div class="rental-image">
+        <img
+          [src]="carImageBaseUrl + rental.car?.carId"
+          alt="{{ rental.car?.carName }}"
+        />
+      </div>
+
+      <div class="rental-info">
+        <h3>{{ rental.car?.carName }}</h3>
+        <p><strong>Company:</strong> {{ rental.car?.carCompany }}</p>
+        <p><strong>Type:</strong> {{ rental.car?.carType }}</p>
+        <p><strong>Customer ID:</strong> {{ rental.customerId }}</p>
+        <p><strong>Start Date:</strong> {{ rental.rentStartDate | date }}</p>
+        <p><strong>End Date:</strong> {{ rental.rentEndDate | date }}</p>
+        <p><strong>Total Rent:</strong> ₹{{ rental.totalCost }}</p>
+        <p>
+          <strong>Status:</strong>
+          <span
+            class="status"
+            [ngClass]="{
+              active: rental.status === 'ACTIVE',
+              completed: rental.status === 'COMPLETED'
+            }"
+          >
+            {{ rental.status }}
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !rentals.length" class="empty">
+    No active rentals found.
+  </div>
+</div>

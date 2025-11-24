@@ -1,0 +1,54 @@
+<div class="car-list-container">
+  <h2 class="page-title">Available Cars for Rent</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Loading available cars...</div>
+
+  <!-- Car List -->
+  <div *ngIf="!loading && cars.length" class="car-list">
+    <div class="car-card" *ngFor="let car of cars">
+      <div class="car-image">
+        <img [src]="carImageBaseUrl + car.carId" alt="{{ car.carName }}" />
+      </div>
+
+      <div class="car-details">
+        <h3 class="car-name">{{ car.carName }}</h3>
+        <p><strong>Company:</strong> {{ car.carCompany }}</p>
+        <p><strong>Type:</strong> {{ car.carType }}</p>
+        <p><strong>Variant:</strong> {{ car.carVariant }}</p>
+        <p><strong>Cost/Day:</strong> ₹{{ car.costPerDay }}</p>
+
+        <div class="rent-section">
+          <label>Days:</label>
+          <input
+            type="number"
+            min="1"
+            [(ngModel)]="daysMap[car.carId!]"
+            placeholder="Enter days"
+          />
+          <button
+            [disabled]="!daysMap[car.carId!] || daysMap[car.carId!] < 1"
+            (click)="rentCar(car.carId!)"
+          >
+            🚗 Rent Car
+          </button>
+        </div>
+
+        <div
+          class="estimate"
+          *ngIf="daysMap[car.carId!] && daysMap[car.carId!] > 0"
+        >
+          <strong>Estimated Total:</strong>
+          ₹{{ car.costPerDay * daysMap[car.carId!] }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty / Message -->
+  <div *ngIf="!loading && !cars.length" class="empty">
+    No cars available right now.
+  </div>
+
+  <div *ngIf="message" class="message">{{ message }}</div>
+</div>

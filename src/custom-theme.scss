@@ -1,0 +1,17 @@
+// ✅ Always place @use statements at the very top
+@use '@angular/material' as mat;
+
+// ✅ Load all Material core styles
+@include mat.core();
+
+// ✅ Define a light theme using Material palettes
+$carconnect-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+  ),
+));
+
+// ✅ Apply the theme to all components
+@include mat.all-component-themes($carconnect-theme);

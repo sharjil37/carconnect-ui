@@ -1,0 +1,25 @@
+<div class="customers-container">
+  <h2>Customers</h2>
+
+  <div *ngIf="loading" class="loading">Loading customers...</div>
+
+  <div *ngIf="!loading && customers.length" class="customers-grid">
+    <div class="customer-card" *ngFor="let c of customers">
+      <div class="customer-info">
+        <h3>{{ c.firstName }} {{ c.lastName }}</h3>
+        <p><strong>ID:</strong> {{ c.customerId }}</p>
+        <p><strong>Username:</strong> {{ c.username }}</p>
+        <p><strong>Contact:</strong> {{ c.contactNumber }}</p>
+      </div>
+
+      <div class="customer-actions">
+        <button class="view" (click)="viewRentals(c.customerId)">View Rentals</button>
+        <button class="delete" (click)="deleteCustomer(c.customerId)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !customers.length" class="empty">
+    No customers found.
+  </div>
+</div>

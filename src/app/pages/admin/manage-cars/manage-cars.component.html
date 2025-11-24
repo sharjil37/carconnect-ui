@@ -1,0 +1,92 @@
+<div class="manage-cars-page">
+  <h2>Manage Cars</h2>
+
+  <!-- 🔹 Tabs -->
+  <div class="tabs">
+  <button [class.active]="selectedTab === 'add'" (click)="switchTab('add')">
+    ➕ Add Car
+  </button>
+  <button [class.active]="selectedTab === 'list'" (click)="switchTab('list')">
+    🚗 View Cars
+  </button>
+</div>
+
+  <!-- 🔹 Add Car Tab -->
+  <div *ngIf="selectedTab === 'add'" class="tab-content">
+    <div class="add-car-form">
+      <h3>Add New Car</h3>
+
+      <form (ngSubmit)="addCar()">
+        <div class="form-row">
+          <label>Car Name</label>
+          <input type="text" [(ngModel)]="newCar.carName" name="carName" required />
+        </div>
+
+        <div class="form-row">
+          <label>Company</label>
+          <input type="text" [(ngModel)]="newCar.carCompany" name="carCompany" required />
+        </div>
+
+        <div class="form-row">
+          <label>Type</label>
+          <input type="text" [(ngModel)]="newCar.carType" name="carType" />
+        </div>
+
+        <div class="form-row">
+          <label>Variant</label>
+          <input type="text" [(ngModel)]="newCar.carVariant" name="carVariant" />
+        </div>
+
+        <div class="form-row">
+          <label>Cost Per Day (₹)</label>
+          <input type="number" [(ngModel)]="newCar.costPerDay" name="costPerDay" required />
+        </div>
+
+        <div class="form-row">
+          <label>Car Image</label>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+        </div>
+
+        <div *ngIf="previewUrl" class="preview">
+          <img [src]="previewUrl" alt="Preview" />
+        </div>
+
+        <button type="submit" [disabled]="loading">Add Car</button>
+      </form>
+
+      <p class="message" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+
+  <!-- 🔹 View Cars Tab -->
+  <!-- 🔹 View Cars Tab -->
+<div *ngIf="selectedTab === 'list'" class="tab-content">
+  <div *ngIf="loading" class="loading">Loading cars...</div>
+
+  <div *ngIf="!loading && cars.length" class="car-scroll-container">
+    <div class="car-detail-card" *ngFor="let car of cars">
+      <div class="image-section">
+        <img
+          [src]="carImageBaseUrl + car.carId"
+          alt="{{ car.carName }}"
+        />
+      </div>
+
+      <div class="details-section">
+        <h3>{{ car.carName }}</h3>
+        <p><strong>Company:</strong> {{ car.carCompany }}</p>
+        <p><strong>Type:</strong> {{ car.carType }}</p>
+        <p><strong>Variant:</strong> {{ car.carVariant }}</p>
+        <p><strong>Cost/Day:</strong> ₹{{ car.costPerDay }}</p>
+
+        <button (click)="deleteCar(car.carId!)">🗑 Delete Car</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !cars.length" class="empty">
+    No cars available.
+  </div>
+</div>
+
+</div>

@@ -1,0 +1,39 @@
+<div class="admin-layout">
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <div class="menu-toggle" (click)="toggleSidebar()">
+      <img src="assets/download.png" alt="menu" class="avatar" style="width: 35px;" />
+    </div>
+
+    <div class="brand-header">
+      <img src="assets/carconnect-logo.png" alt="CarConnect" class="logo" />
+      <h2>Admin</h2>
+    </div>
+
+    <div class="user-area">
+      <img src="https://i.pravatar.cc/32" alt="Admin" class="avatar" />
+    </div>
+  </header>
+
+  <!-- ===== OVERLAY ===== -->
+  <div class="overlay" [class.show]="isSidebarOpen" (click)="closeSidebar()"></div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" [class.open]="isSidebarOpen">
+    <ul class="nav">
+      <li routerLink="/admin/dashboard" routerLinkActive="active" (click)="navigate()">Dashboard</li>
+      <li routerLink="/admin/cars" routerLinkActive="active" (click)="navigate()">Manage Cars</li>
+      <li routerLink="/admin/rentals" routerLinkActive="active" (click)="navigate()">Active Rentals</li>
+      <li routerLink="/admin/customers" routerLinkActive="active" (click)="navigate()">Customers</li>
+    </ul>
+
+    <button class="logout" (click)="logout()">
+      <i class="fa fa-sign-out"></i> Logout
+    </button>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

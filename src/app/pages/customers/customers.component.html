@@ -1,0 +1,96 @@
+<div class="customer-dashboard">
+  <!-- 🔹 Page Header -->
+  <div class="page-header">
+    <h2>Customer Portal</h2>
+    <p class="subtitle">Manage your personal details and contact information</p>
+  </div>
+
+  <!-- 🔹 Loading Spinner -->
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading your details...</p>
+  </div>
+
+  <!-- 🔹 Existing Customer Summary -->
+  <div class="cards-container" *ngIf="!loading && customer">
+    <div class="card profile-card">
+      <div class="card-header">
+        <h3>Welcome, <span>{{ customer.firstName }}</span> 👋</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>First Name:</strong> {{ customer.firstName }}</p>
+        <p><strong>Last Name:</strong> {{ customer.lastName }}</p>
+        <p><strong>Contact:</strong> {{ customer.contactNum }}</p>
+      </div>
+    </div>
+
+    <div class="card info-card" *ngIf="customer.memberSince || customer.registeredEmail">
+      <h4>Account Summary</h4>
+      <ul>
+        <li>
+          <strong>Status:</strong>
+          <span class="status active">Active</span>
+        </li>
+        <li>
+          <strong>Member Since:</strong>
+          {{ customer.memberSince ? (customer.memberSince | date: 'MMMM yyyy') : 'N/A' }}
+        </li>
+        <li>
+          <strong>Registered Email:</strong>
+          {{ customer.registeredEmail || 'N/A' }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 🔹 Add Customer Form -->
+  <div class="card add-card" *ngIf="!loading && !customer">
+    <h3>Welcome! Let's complete your profile 👋</h3>
+    <p class="subtitle">Please provide your details to get started.</p>
+
+    <form (ngSubmit)="addCustomer()" #customerForm="ngForm">
+      <div class="form-group">
+        <label>First Name</label>
+        <input
+          type="text"
+          [(ngModel)]="newCustomer.firstName"
+          name="firstName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input
+          type="text"
+          [(ngModel)]="newCustomer.lastName"
+          name="lastName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Contact Number</label>
+        <input
+          type="text"
+          [(ngModel)]="newCustomer.contactNum"
+          name="contactNum"
+        />
+      </div>
+
+      <button type="submit" [disabled]="customerForm.invalid || loading">
+        <span *ngIf="!loading">💾 Save Details</span>
+        <span *ngIf="loading" class="btn-loader"></span>
+      </button>
+    </form>
+  </div>
+
+  <!-- 🔹 Toast Messages -->
+  <div class="toast success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="toast error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+</div>

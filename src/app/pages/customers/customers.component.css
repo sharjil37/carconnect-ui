@@ -1,0 +1,250 @@
+.customer-dashboard {
+  padding: 2rem 3rem;
+  min-height: calc(100vh - 70px);
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: "Inter", sans-serif;
+}
+
+/* 🔹 Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.page-header h2 {
+  color: #0066cc;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* 🔹 Loading Spinner */
+.loading {
+  text-align: center;
+  font-size: 1rem;
+  color: #475569;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 10px;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 🔹 Card Layout */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.card {
+  background: #fff;
+  padding: 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* 🔹 Profile Card */
+.profile-card .card-header h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #007bff;
+}
+
+.profile-card .card-header span {
+  color: #0056d2;
+}
+
+.card-body p {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+/* 🔹 Info Card */
+.info-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-card li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+}
+
+.status.active {
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* 🔹 Add Form */
+.add-card {
+  margin: 0 auto;
+  max-width: 400px;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  color: #334155;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.25);
+}
+
+/* 🔹 Button */
+button {
+  background: linear-gradient(135deg, #007bff, #0056d2);
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem;
+  color: #fff;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #0066e6, #004bb7);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-loader {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+/* 🔹 Toast */
+.toast {
+  position: fixed;
+  top: 80px;
+  right: 30px;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #fff;
+  z-index: 1000;
+  animation: fadeInOut 3.2s ease forwards;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #16a34a, #059669);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+  .customer-dashboard {
+    padding: 1.5rem;
+  }
+
+  .page-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .add-card {
+    padding: 1rem;
+  }
+
+  input {
+    font-size: 0.9rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+  }
+}

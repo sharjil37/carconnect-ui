@@ -1,0 +1,71 @@
+<div class="rentals-container">
+  <h2 class="title">My Rentals</h2>
+
+  <div *ngIf="loading" class="loading">Loading your rentals...</div>
+
+  <div *ngIf="!loading && rentals.length" class="rentals-grid">
+    <div class="rental-card" *ngFor="let rental of rentals">
+      <!-- ✅ Car Image -->
+      <div class="car-image">
+        <img
+          [src]="'data:image/jpeg;base64,' + rental.car?.image"
+          alt="{{ rental.car?.carName }}"
+        />
+      </div>
+
+      <div class="card-header">
+        <h3>{{ rental.car?.carName }}</h3>
+        <span
+          class="status-badge"
+          [ngClass]="rental.status === 'ACTIVE' ? 'active' : 'completed'"
+        >
+          {{ rental.status }}
+        </span>
+      </div>
+
+      <div class="card-details">
+        <p><strong>Company:</strong> {{ rental.car?.carCompany }}</p>
+        <p><strong>Type:</strong> {{ rental.car?.carType }}</p>
+        <p><strong>Variant:</strong> {{ rental.car?.carVariant }}</p>
+        <p><strong>From:</strong> {{ rental.rentStartDate | date: 'MMM d, y' }}</p>
+        <p><strong>To:</strong> {{ rental.rentEndDate | date: 'MMM d, y' }}</p>
+        <p><strong>Total Cost:</strong> ₹{{ rental.totalCost }}</p>
+      </div>
+
+      <div class="card-footer">
+        <button
+          *ngIf="rental.status === 'ACTIVE'"
+          class="return-btn"
+          (click)="openReturnPopup(rental)"
+        >
+          Return Car
+        </button>
+        <button *ngIf="rental.status === 'COMPLETED'" class="returned-btn" disabled>
+          Returned
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !rentals.length" class="empty">
+    You have no rentals yet.
+  </div>
+
+  <!-- ✅ Return Confirmation Popup -->
+  <div class="popup-overlay" *ngIf="showPopup">
+    <div class="popup-card">
+      <h3>Return Confirmation</h3>
+      <p><strong>Car:</strong> {{ selectedRental?.car?.carName }}</p>
+      <p><strong>From:</strong> {{ selectedRental?.rentStartDate | date: 'MMM d, y' }}</p>
+      <p><strong>To:</strong> {{ selectedRental?.rentEndDate | date: 'MMM d, y' }}</p>
+      <p><strong>Total Cost:</strong> ₹{{ selectedRental?.totalCost }}</p>
+
+      <div class="popup-actions">
+        <button (click)="confirmReturn()" class="confirm">Confirm Return</button>
+        <button (click)="closePopup()" class="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="message" class="message">{{ message }}</div>
+</div>

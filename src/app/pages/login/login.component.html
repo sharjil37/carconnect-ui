@@ -1,0 +1,52 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="login-title">CarConnect Login</h2>
+
+    <!-- 🔴 Error message -->
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fa fa-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- 🔄 Loading spinner -->
+    <div *ngIf="loading" class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Signing in...</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="loginData.username"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="loginData.password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="loading || !loginForm.valid">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <p class="register-link">
+        Don’t have an account?
+        <a routerLink="/register">Register here</a>
+      </p>
+    </form>
+  </div>
+</div>

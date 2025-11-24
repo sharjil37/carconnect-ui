@@ -1,0 +1,51 @@
+<div class="layout">
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <div class="menu-toggle" (click)="toggleSidebar()">
+      <img src="assets/download.png" alt="menu" class="avatar" />
+    </div>
+
+    <div class="logo">
+      <img
+        src="../../assets/carconnect-logo.png"
+        alt="Car Connect Logo"
+        class="logo-img"
+      />
+      <span class="brand">Car Connect</span>
+    </div>
+
+    <div class="user-area">
+      <img src="https://i.pravatar.cc/32" alt="User" class="avatar" />
+    </div>
+  </header>
+
+  <!-- ===== OVERLAY for Mobile ===== -->
+  <div class="overlay" (click)="closeSidebar()"></div>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="main">
+    <!-- ===== SIDEBAR (Customer) ===== -->
+    <nav class="sidebar" [class.open]="isSidebarOpen">
+      <ul class="sidebar-menu">
+        <li routerLink="/customers" routerLinkActive="active" (click)="closeSidebar()">
+          <i class="fa fa-user"></i><span>Profile</span>
+        </li>
+        <li routerLink="/cars" routerLinkActive="active" (click)="closeSidebar()">
+          <i class="fa fa-car"></i><span>Cars</span>
+        </li>
+        <li routerLink="/rentals" routerLinkActive="active" (click)="closeSidebar()">
+          <i class="fa fa-receipt"></i><span>My Rentals</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer" (click)="logout()">
+        <i class="fa fa-sign-out"></i><span>Logout</span>
+      </div>
+    </nav>
+
+    <!-- ===== CONTENT AREA ===== -->
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>
